@@ -1,4 +1,5 @@
 const express = require('express');
+const os = require('os');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -26,7 +27,7 @@ app.get('/health', (req, res) => {
 });
 
 app.get('/posts', (req, res) => {
-  res.json(posts);
+  res.json({ hostname: os.hostname(), posts });
 });
 
 app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
